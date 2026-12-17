@@ -2,32 +2,20 @@
 const STRONA = {
   nazwa: "PatusMods",
   haslo: "Twoje mody. Jedno kliknięcie.",
-  opis: "Wybierz moda, sprawdź opis i pobierz.",
-  discord: ""   // wklej link do Discorda albo zostaw puste
+  opis: "Mody do Minecrafta do pobrania.",
+  discord: ""
 };
 
-// Nowy mod = skopiuj cały blok od { do }, i wklej pod spodem.
+// Nowy mod = skopiuj blok od { do }, i wklej pod spodem.
+// Na jednej stronie mieszczą się 4 mody, piąty trafia na stronę 2.
 const MODY = [
   {
-    nazwa: "Przykładowy mod",
-    kategoria: "Pojazdy",
-    wersja: "1.0",
-    rozmiar: "12 MB",
-    opis: "Tutaj wpisz opis swojego moda.",
-    instrukcja: "Rozpakuj i wrzuć do folderu mods.",
-    obrazek: "",   // np. "img/auto.jpg"
-    link: "",      // link z GitHub Releases
-    polecany: true
-  },
-  {
-    nazwa: "Drugi mod",
-    kategoria: "Mapy",
-    wersja: "0.2",
-    rozmiar: "40 MB",
-    opis: "Kolejny przykładowy opis.",
-    instrukcja: "",
+    nazwa: "AntyKostka",
+    wersja: "1.0.0",
+    rozmiar: "Fabric 1.21.11",
+    opis: "Zapisuje układ paska i przywraca go jednym klawiszem.",
+    instrukcja: "Zainstaluj Fabric Loader i Fabric API (Java 21), potem wrzuć plik do folderu mods.",
     obrazek: "",
-    link: "",
-    polecany: false
+    link: "mods/antykostka-1.0.0.jar"
   },
 ];
