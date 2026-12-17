@@ -1,13 +1,26 @@
-:root{--tlo:#22262e;--pas:#ffc400;--tekst:#eef0f3;--szary:#a7afbd;--linia:#3b414d}
+:root{--tlo:#17132b;--karta:#231d40;--akcent:#c8ff3d;--roz:#ff4fa3;--tekst:#f4f2ff;--szary:#b3acd6}
 *{box-sizing:border-box}
-body{margin:0;background:var(--tlo);color:var(--tekst);font:17px/1.5 Barlow,sans-serif}
-header,main{max-width:760px;margin:auto;padding:32px 20px}
-header{border-bottom:12px solid;border-image:repeating-linear-gradient(135deg,var(--pas) 0 14px,#000 14px 28px) 12}
-h1{font:700 clamp(2.8rem,12vw,5.5rem)/1 'Chakra Petch',sans-serif;margin:0;color:var(--pas)}
-input{width:100%;padding:12px;font:inherit;background:transparent;color:inherit;border:2px solid var(--linia)}
-article{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--linia)}
-h2{margin:0;font:700 1.4rem 'Chakra Petch',sans-serif}
-article p{margin:4px 0 0;color:var(--szary)}
-.pobierz{background:var(--pas);color:#000;padding:10px 24px;font-weight:600;text-decoration:none}
-.brak{color:var(--szary)}
-:focus-visible{outline:3px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+body{margin:0;background:var(--tlo);color:var(--tekst);font:16px/1.55 Rubik,sans-serif}
+nav,header,main,footer{max-width:1080px;margin:auto;padding:20px}
+nav{display:flex;justify-content:space-between;font-size:1.3rem}
+a{color:var(--akcent)}
+header{padding-block:56px 32px}
+h1{font-size:clamp(2.6rem,8vw,5.4rem);font-weight:900;line-height:1;margin:0;max-width:12ch;text-shadow:5px 5px 0 var(--roz)}
+header p{color:var(--szary);font-size:1.15rem}
+input{width:100%;padding:14px 18px;border:2px solid #463c74;border-radius:12px;background:var(--karta);color:inherit;font:inherit}
+#filtry{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 24px}
+button{font:inherit;cursor:pointer;border:2px solid #463c74;background:none;color:inherit;border-radius:99px;padding:6px 16px}
+button[aria-pressed=true]{background:var(--akcent);border-color:var(--akcent);color:#000}
+#lista{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+article{background:var(--karta);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+article.polecany{grid-column:1/-1;border:3px solid var(--akcent)}
+.obraz{height:170px;width:100%;object-fit:cover;background:linear-gradient(135deg,var(--roz),#5b3df5);display:grid;place-items:center;font-size:4rem;font-weight:900}
+.polecany .obraz{height:260px}
+.tresc{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+h2{margin:0;font-size:1.4rem}
+.info{color:var(--szary);font-size:.9rem;margin:0}
+.pobierz{margin-top:auto;text-align:center;padding:12px;border-radius:12px;background:var(--akcent);color:#000;font-weight:600;text-decoration:none}
+span.pobierz{background:#3a3164;color:var(--szary)}
+footer{color:var(--szary);padding-block:48px}
+:focus-visible{outline:3px solid var(--roz);outline-offset:2px}

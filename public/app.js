@@ -1,30 +1,56 @@
-const lista = document.getElementById('lista');
-const szukaj = document.getElementById('szukaj');
-let mody = [];
-
+const $ = id => document.getElementById(id);
 function el(tag, text, cls) {
   const e = document.createElement(tag);
   if (text) e.textContent = text;
   if (cls) e.className = cls;
   return e;
 }
+let kategoria = 'Wszystkie';
 
-function pokaz() {
-  const q = szukaj.value.toLowerCase();
-  const wyniki = mody.filter(m => (m.nazwa + ' ' + m.kategoria).toLowerCase().includes(q));
-  lista.replaceChildren(...wyniki.map(m => {
-    const a = el('article'), info = el('div');
-    info.append(el('h2', m.nazwa), el('p', `${m.kategoria}, wersja ${m.wersja}`), el('p', m.opis));
-    const b = el(m.link ? 'a' : 'span', m.link ? 'Pobierz' : 'Wkrótce', m.link ? 'pobierz' : 'brak');
-    if (m.link) b.href = m.link;
-    a.append(info, b);
-    return a;
-  }));
-  if (!wyniki.length) lista.textContent = 'Nie znaleziono modów.';
+$('logo').textContent = STRONA.nazwa;
+$('haslo').textContent = STRONA.haslo;
+$('opis').textContent = STRONA.opis;
+document.querySelector('footer').textContent = `© ${new Date().getFullYear()} ${STRONA.nazwa}`;
+if (STRONA.discord) { $('discord').href = STRONA.discord; $('discord').hidden = false; }
+
+function karta(m) {
+  const a = el('article', '', m.polecany ? 'polecany' : '');
+  const img = el(m.obrazek ? 'img' : 'div', m.obrazek ? '' : m.nazwa[0], 'obraz');
+  if (m.obrazek) { img.src = m.obrazek; img.alt = m.nazwa; }
+  const t = el('div', '', 'tresc');
+  t.append(el('h2', m.nazwa),
+    el('p', [m.kategoria, 'wersja ' + m.wersja, m.rozmiar].filter(Boolean).join(', '), 'info'),
+    el('p', m.opis));
+  if (m.instrukcja) {
+    const d = el('details');
+    d.append(el('summary', 'Jak zainstalować'), el('p', m.instrukcja));
+    t.append(d);
+  }
+  const b = el(m.link ? 'a' : 'span', m.link ? 'Pobierz' : 'Wkrótce', 'pobierz');
+  if (m.link) b.href = m.link;
+  t.append(b);
+  a.append(img, t);
+  return a;
 }
 
-szukaj.addEventListener('input', pokaz);
-fetch('mods.json')
-  .then(r => r.json())
-  .then(d => { mody = d; pokaz(); })
-  .catch(() => lista.textContent = 'Nie udało się wczytać listy. Sprawdź plik mods.json.');
+function pokaz() {
+  const q = $('szukaj').value.toLowerCase();
+  const wyniki = MODY.filter(m =>
+    (kategoria === 'Wszystkie' || m.kategoria === kategoria) &&
+    (m.nazwa + ' ' + m.opis).toLowerCase().includes(q));
+  $('lista').replaceChildren(...wyniki.map(karta));
+  if (!wyniki.length) $('lista').textContent = 'Nie znaleziono modów.';
+}
+
+['Wszystkie', ...new Set(MODY.map(m => m.kategoria))].forEach(k => {
+  const b = el('button', k);
+  b.setAttribute('aria-pressed', k === kategoria);
+  b.onclick = () => {
+    kategoria = k;
+    [...$('filtry').children].forEach(x => x.setAttribute('aria-pressed', x === b));
+    pokaz();
+  };
+  $('filtry').append(b);
+});
+$('szukaj').oninput = pokaz;
+pokaz();

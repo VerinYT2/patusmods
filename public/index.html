@@ -4,16 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PatusMods – mody do pobrania</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Barlow:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;900&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <h1>PatusMods</h1>
-  <p>Mody do pobrania w jednym miejscu.</p>
-  <input id="szukaj" type="search" placeholder="Szukaj moda" aria-label="Szukaj moda">
-</header>
-<main id="lista"></main>
+<nav><b id="logo"></b><a id="discord" target="_blank" rel="noopener" hidden>Discord</a></nav>
+<header><h1 id="haslo"></h1><p id="opis"></p></header>
+<main>
+  <div class="pasek">
+    <input id="szukaj" type="search" placeholder="Szukaj moda" aria-label="Szukaj moda">
+    <div id="filtry"></div>
+  </div>
+  <div id="lista"></div>
+</main>
+<footer></footer>
+<script src="mody.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
