@@ -1,0 +1,4 @@
+[
+  { "nazwa": "Przykładowy mod", "wersja": "1.0", "kategoria": "Pojazdy", "opis": "Zmień ten opis w pliku mods.json.", "link": "" },
+  { "nazwa": "Drugi mod", "wersja": "0.2", "kategoria": "Mapy", "opis": "Dodaj link do pliku z GitHub Releases.", "link": "" }
+]
